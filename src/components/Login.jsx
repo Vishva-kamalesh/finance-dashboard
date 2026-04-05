@@ -22,7 +22,7 @@ const Login = ({ onLogin }) => {
 
   return (
     <div 
-      className="h-screen flex flex-col items-center justify-center p-4 lg:p-8 relative overflow-hidden font-sans transition-colors duration-700 bg-cover bg-center"
+      className="min-h-screen flex flex-col items-center justify-center p-4 lg:p-8 relative font-sans transition-colors duration-700 bg-cover bg-center overflow-y-auto"
       style={{ backgroundImage: 'url("/Background.png")' }}
     >
       {/* Light Overlay for readability and premium feel */}
@@ -65,7 +65,7 @@ const Login = ({ onLogin }) => {
 
             {/* Premium Headers */}
             <div className="space-y-4">
-              <h1 className="text-6xl lg:text-8xl font-black text-[#1E293B] dark:text-white tracking-tighter lg:leading-[0.8] leading-[1]">
+              <h1 className="text-5xl lg:text-8xl font-black text-[#1E293B] dark:text-white tracking-tighter lg:leading-[0.8] leading-[1]">
                 Sign <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-purple-600 dark:from-indigo-400 dark:to-fuchsia-400 drop-shadow-sm">In</span>
               </h1>
               <p className="text-[#64748B] dark:text-slate-400 text-lg lg:text-xl font-medium tracking-tight max-w-sm mx-auto lg:mx-0 leading-tight">

@@ -59,8 +59,8 @@ export default function TransactionModal({ editingTx, onClose, showToast }) {
 
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-3xl transition-opacity animate-fade-in" onClick={onClose}>
-      <div className="bg-slate-900 border border-white/5 rounded-[32px] p-10 w-full max-w-lg shadow-2xl shadow-indigo-500/10 transition-transform scale-100" onClick={e => e.stopPropagation()}>
-        <div className="flex items-center justify-between mb-10">
+      <div className="bg-slate-900 border border-white/5 rounded-[32px] p-6 md:p-10 w-full max-w-lg shadow-2xl shadow-indigo-500/10 transition-transform scale-100" onClick={e => e.stopPropagation()}>
+        <div className="flex items-center justify-between mb-6 md:mb-10">
           <div>
             <h3 className="text-3xl font-black font-heading tracking-tighter text-indigo-400">
                {editingTx ? "REFINE" : "RESERVE"}
