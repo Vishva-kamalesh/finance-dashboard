@@ -65,8 +65,3 @@ FinFlow is a clean, interactive, and responsive finance dashboard designed to he
    ```bash
    npm run build
    ```
-
-## 📝 Approach & Assumptions
-- **State Management**: Chose Context API over Redux/Zustand for this scope to keep the bundle size small while maintaining a clean "Single Source of Truth."
-- **Design System**: Built a custom CSS variable-based system to handle dark/light mode and consistent spacing without external UI libraries, demonstrating raw CSS skills.
-- **Mock Data**: Pre-loaded the app with various transactions to showcase the filtering and chart behaviors immediately on first load.
