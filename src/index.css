@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  :root {
+    --bg-primary: #f8fafc;
+    --bg-secondary: #ffffff;
+    --bg-card: rgba(0, 0, 0, 0.02);
+    --border: rgba(0, 0, 0, 0.08);
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --brand: #6366f1;
+    --income: #10b981;
+    --expense: #f43f5e;
+  }
+
+  .dark {
+    --bg-primary: #020617;
+    --bg-secondary: #0f172a;
+    --bg-card: rgba(255, 255, 255, 0.05);
+    --border: rgba(255, 255, 255, 0.07);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+  }
+
+  body {
+    @apply bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-200 antialiased selection:bg-indigo-500/30 transition-colors duration-500;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+@layer components {
+  /* Soft Glassmorphism Utility */
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl shadow-xl transition-all duration-300;
+  }
+
+  .glass-card:hover {
+    @apply border-white/20 shadow-2xl scale-[1.02] shadow-white/5;
+  }
+
+  /* Role Badge Styles */
+  .role-btn {
+    @apply px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-300 flex items-center gap-2;
+  }
+
+  .role-btn-admin {
+    @apply bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 hover:bg-indigo-500/20;
+  }
+
+  .role-btn-viewer {
+    @apply bg-slate-500/10 text-slate-400 border border-slate-500/20 hover:bg-slate-500/20;
+  }
+
+  /* Transaction Badges */
+  .tx-badge {
+    @apply px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border;
+  }
+
+  /* Custom Transitions */
+  .smooth-transition {
+    @apply transition-all duration-300 ease-in-out;
+  }
+}
+
+/* Reusable Global Smooth Transitions */
+.btn, .action-btn, .nav-item, .summary-card, .search-input, 
+.filter-select, .form-input, .form-select, .tx-row, .role-badge {
+  transition: all 0.3s ease !important;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { 
+  @apply bg-slate-800 rounded-full hover:bg-slate-700;
+}
