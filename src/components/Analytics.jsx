@@ -60,7 +60,32 @@ export default function Analytics() {
   const savingsRate = totalIncome > 0 ? ((totalBalance / totalIncome) * 100).toFixed(1) : 0;
 
   const handleExport = () => {
-     alert("Financial Report Exporting...\nYour CSV will be ready shortly.");
+    if (filteredTransactions.length === 0) {
+      alert("No data available to export.");
+      return;
+    }
+
+    const BOM = "\uFEFF";
+    const headers = ["Transaction Date", "Event Description", "Flow Category", "Transaction Type", "Value (INR)"];
+    const csvRows = filteredTransactions.map(t => [
+      t.date,
+      `"${t.description.replace(/"/g, '""')}"`,
+      t.category,
+      t.type,
+      t.amount
+    ].join(","));
+
+    const csvString = [headers.join(","), ...csvRows].join("\n");
+    const blob = new Blob([BOM + csvString], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    
+    const link = document.createElement("a");
+    link.href = url;
+    link.setAttribute("download", `FinFlow_Export_${new Date().toISOString().split('T')[0]}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   };
 
   return (
@@ -78,7 +103,7 @@ export default function Analytics() {
           className="group flex items-center gap-3 px-6 py-4 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-indigo-500/30 text-slate-600 dark:text-slate-300 font-black text-xs uppercase tracking-widest rounded-2xl transition-all shadow-sm active:scale-95"
         >
           <Download size={16} className="group-hover:translate-y-0.5 transition-transform" /> 
-          Export Dataset
+          Generate Report
         </button>
       </div>
 
